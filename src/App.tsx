@@ -67,6 +67,7 @@ function AtlasLoading() {
         textTransform: 'uppercase',
       }}
     >
+      <img src={dark ? '/spark-dark.svg' : '/spark.svg'} width="28" height="28" alt="" style={{ marginRight: 10 }} />
       Oscar Studio
     </div>
   );

@@ -27,7 +27,7 @@ export interface Tool extends ToolEntry {
   categoryLabel: string;
 }
 
-const TOOL_ICONS: Record<string, string> = { whiteboard: 'pen', 'markdown-editor': 'text', todo: 'check', 'scientific-calc': 'calculator', 'class-timer': 'clock', 'game-2048': 'game' };
+const TOOL_ICONS: Record<string, string> = { whiteboard: 'pen', 'markdown-editor': 'text', todo: 'check', 'scientific-calc': 'calculator', 'stopwatch': 'clock', 'game-2048': 'game' };
 
 // catalog.json 是构建时生成的内置快照（来自三个子站的 tools-config.json），不要手改。
 // 运行时 ThemeApp 会再从 /api/ui/home-tools 拉取实时目录替换它。

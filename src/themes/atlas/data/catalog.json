@@ -231,7 +231,7 @@
   {
     "id": "scientific-calc",
     "name": "科学计算器",
-    "description": "简洁好用的科学计算器",
+    "description": "自动配对括号、实时预览，支持角度制和计算历史",
     "category": "teaching",
     "href": "https://edu.oscarstudio.cn/科学计算器/index.html",
     "keywords": [
@@ -291,19 +291,6 @@
     "featured": false
   },
   {
-    "id": "class-timer",
-    "name": "课堂倒计时器",
-    "description": "适用于课堂答题、小组讨论等场景的倒计时工具",
-    "category": "teaching",
-    "href": "https://edu.oscarstudio.cn/课堂倒计时器/index.html",
-    "keywords": [
-      "计时",
-      "课堂",
-      "通用"
-    ],
-    "featured": true
-  },
-  {
     "id": "random-group",
     "name": "随机分组器",
     "description": "按组数或每组人数随机分组，支持避免重复搭档、锁定分组、拖拽调整与导出",
@@ -359,15 +346,18 @@
   {
     "id": "stopwatch",
     "name": "计时器",
-    "description": "秒表功能，记录单圈时间",
+    "description": "正计时与课堂倒计时自由切换，支持分圈统计、到时提醒和全屏投影",
     "category": "teaching",
     "href": "https://edu.oscarstudio.cn/计时器/index.html",
     "keywords": [
       "计时",
       "秒表",
+      "正计时器",
+      "课堂倒计时器",
+      "课堂",
       "通用"
     ],
-    "featured": false
+    "featured": true
   },
   {
     "id": "scoreboard",
@@ -535,6 +525,17 @@
       "串并联",
       "欧姆定律",
       "物理"
+    ],
+    "featured": false
+  },
+  {
+    "id": "junqi",
+    "name": "军棋",
+    "description": "典藏木棋桌上的陆战棋，布阵暗棋与翻棋均可挑战电脑或邀请好友",
+    "category": "games",
+    "href": "https://games.oscarstudio.cn/军棋/index.html",
+    "keywords": [
+      "棋类"
     ],
     "featured": false
   },

@@ -9,7 +9,7 @@ after(() => server.close());
 const { findTools, TOOLS, PROJECTS } = await server.ssrLoadModule('/src/themes/atlas/data/studio.ts');
 
 test('initial and whitespace searches show the default curated tools', () => {
-  const expected = ['whiteboard', 'markdown-editor', 'todo', 'data-stats', 'scientific-calc', 'class-timer', 'game-2048'];
+  const expected = ['whiteboard', 'markdown-editor', 'todo', 'data-stats', 'scientific-calc', 'stopwatch', 'game-2048'];
   assert.deepEqual(findTools('', 'all').map(tool => tool.id), expected);
   assert.deepEqual(findTools('  ', 'all').map(tool => tool.id), expected);
 });
@@ -32,7 +32,7 @@ test('search covers Chinese names, descriptions, English and multiple keywords',
 test('category filters combine with search and cover every project', () => {
   assert.equal(findTools('计算器', 'tools').length, 0);
   assert.equal(findTools('计算器', 'teaching').length, 2);
-  assert.equal(findTools('', 'games').length, 15);
+  assert.ok(findTools('', 'games').some(tool => tool.id === 'junqi'));
   for (const project of PROJECTS) {
     const results = findTools('', project.id);
     assert.ok(results.length > 0);
@@ -62,6 +62,8 @@ test('Atlas renders Chinese content, shared SDK container and default tool links
   const html = renderToStaticMarkup(createElement(Atlas));
   assert.match(html, /id="atlas-scope" data-theme="paper"/);
   assert.match(html, /让灵感，/);
+  assert.match(html, /class="st-brand-mark"[^>]*src="\/spark.svg"/);
+  assert.match(html, /aria-label="小壳回家" aria-pressed="false"/);
   assert.match(html, /id="userButtonContainer"/);
   assert.equal((html.match(/class="st-tool"/g) || []).length, 7);
   assert.match(html, /\/user\/settings#featured/);

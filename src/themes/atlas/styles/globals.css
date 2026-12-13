@@ -50,7 +50,8 @@
 #atlas-scope .st-header { position: sticky; top: 0; z-index: 20; background: var(--st-paper); border-bottom: 1px solid var(--st-line); }
 #atlas-scope .st-header-inner { display: flex; height: 85px; align-items: center; gap: 32px; }
 #atlas-scope .st-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 730; letter-spacing: -.9px; white-space: nowrap; }
-#atlas-scope .st-brand-mark { color: var(--st-orange); font-size: 37px; font-family: Arial, sans-serif; font-weight: 400; line-height: 1; }
+#atlas-scope .st-brand-mark { width: 32px; height: 32px; }
+#atlas-scope .st-footer .st-brand-mark { width: 24px; height: 24px; }
 #atlas-scope .st-desktop-nav { display: flex; gap: 34px; margin-left: auto; font-size: 13px; }
 #atlas-scope .st-desktop-nav a { padding: 8px 0; }
 #atlas-scope .st-desktop-nav a:hover, #atlas-scope .st-text-link:hover, #atlas-scope .st-footer-links a:hover { color: var(--st-orange); }
@@ -71,7 +72,7 @@
 #atlas-scope .user-dropdown-divider { background: var(--st-line); }
 #atlas-scope .st-hero { display: grid; grid-template-columns: 1fr 1.08fr; align-items: center; gap: 20px; padding-block: 65px 52px; }
 #atlas-scope .st-eyebrow { font-size: 11px; letter-spacing: 1.5px; line-height: 1.5; font-weight: 500; }
-#atlas-scope .st-small-star { color: var(--st-orange); font-size: 21px; margin-right: 9px; vertical-align: -2px; }
+#atlas-scope .st-small-star { color: var(--st-orange); display: inline-block; width: 9px; height: 9px; background: currentColor; border-radius: 50%; margin-right: 10px; }
 #atlas-scope .st-hero h1 { position: relative; display: inline-block; margin-top: 29px; font-size: clamp(58px, 5.6vw, 82px); font-weight: 800; line-height: 1.22; letter-spacing: -.065em; }
 #atlas-scope .st-hero h1 > span { color: var(--st-orange); }
 #atlas-scope .st-hero h1 i { position: absolute; top: 0; right: -65px; color: var(--st-orange); font-size: 60px; font-weight: 400; font-style: normal; line-height: 1; transform: rotate(-12deg); }
@@ -83,7 +84,13 @@
 #atlas-scope .st-text-link { display: inline-flex; align-items: center; gap: 13px; padding-block: 8px; background: none; border: 0; font-size: 13px; font-weight: 550; }
 #atlas-scope .st-hero-note { display: flex; align-items: center; gap: 8px; margin-top: 36px; color: var(--st-muted); font-size: 11px; letter-spacing: .3px; }
 #atlas-scope .st-hero-note > span { font-size: 19px; }
-#atlas-scope .st-hero-art { min-width: 0; }
+#atlas-scope .st-hero-art { min-width: 0; width: 100%; padding: 0; border: 0; background: none; }
+#atlas-scope .st-hero-art:hover .st-art-caption { color: var(--st-orange); }
+#atlas-scope .st-koko-shell, #atlas-scope .st-koko-idea, #atlas-scope .st-koko-friend { transition: transform .48s cubic-bezier(.22,.75,.25,1), opacity .25s ease; }
+#atlas-scope .st-koko-friend { transform-origin: 140px 133px; }
+#atlas-scope .st-hero-art[aria-pressed="true"] .st-koko-shell { transform: translateX(48px); }
+#atlas-scope .st-hero-art[aria-pressed="true"] .st-koko-idea { transform: translate(-60.56px, 7.56px); }
+#atlas-scope .st-hero-art[aria-pressed="true"] .st-koko-friend { opacity: 0; transform: translate(-15px,-15px) scale(.32); }
 #atlas-scope .st-workbench { display: block; width: 100%; overflow: visible; }
 #atlas-scope .st-art-caption { display: flex; justify-content: space-between; margin: -4px 24px 0; color: var(--st-muted); font-size: 9px; letter-spacing: 1.3px; font-family: ui-monospace, monospace; }
 #atlas-scope .st-art-window { animation: st-window-in .9s both; }
@@ -180,7 +187,7 @@
 #atlas-scope .st-game-tile:nth-child(3) { background: var(--st-art-blue); }
 #atlas-scope .st-game-tile:nth-child(4) { background: var(--st-orange); color: var(--st-paper); }
 #atlas-scope .st-closing { display: flex; align-items: center; gap: 30px; padding-block: 88px; }
-#atlas-scope .st-closing-star { color: var(--st-orange); font: 110px/1 Arial, sans-serif; margin-right: 12px; }
+#atlas-scope .st-closing-star { width: 1em; height: 1em; font: 110px/1 Arial, sans-serif; margin-right: 12px; }
 #atlas-scope .st-closing h2 { font-size: 34px; line-height: 1.5; margin-top: 12px; }
 #atlas-scope .st-closing .st-button { margin-left: auto; }
 #atlas-scope .st-footer { padding: 42px 0 22px; background: var(--st-paper); color: var(--st-ink); border-top: 1px solid var(--st-line); }
@@ -246,7 +253,7 @@
 @media (max-width: 560px) {
   #atlas-scope .st-shell { width: calc(100% - 40px); }
   #atlas-scope .st-brand { font-size: 18px; gap: 7px; }
-  #atlas-scope .st-brand-mark { font-size: 30px; }
+  #atlas-scope .st-brand-mark { width: 26px; height: 26px; }
   #atlas-scope .st-header-inner { height: 68px; }
   #atlas-scope .st-header-actions { gap: 0; }
   #atlas-scope .st-icon-button { min-width: 36px; padding: 7px; }
@@ -311,7 +318,8 @@
 @media (max-width: 360px) {
   #atlas-scope .st-shell { width: calc(100% - 32px); }
   #atlas-scope .st-header .st-brand { font-size: 16px; }
-  #atlas-scope .st-header .st-brand-mark { display: none; }
+  #atlas-scope .st-header .st-brand-mark { width: 22px; height: 22px; }
+  #atlas-scope .st-header-inner { gap: 2px; }
   #atlas-scope .st-hero h1 i { display: none; }
   #atlas-scope .st-closing { gap: 12px; }
   #atlas-scope .st-closing-star { font-size: 40px; }
